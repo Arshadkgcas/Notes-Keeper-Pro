@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Keeper Pro</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-brand">
+        <button type="button" id="sidebar-toggle" class="icon-btn sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="app-sidebar">
+          <span aria-hidden="true">&#9776;</span>
+        </button>
+        <h1 class="app-title">Notes Keeper Pro</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Search notes</label>
+          <input type="search" id="search-input" class="search-input" placeholder="Search notes..." autocomplete="off">
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sort-select" class="sr-only">Sort notes</label>
+          <select id="sort-select" class="sort-select">
+            <option value="updated-desc">Recently updated</option>
+            <option value="created-desc">Newest created</option>
+            <option value="title-asc">Title (A–Z)</option>
+          </select>
+        </div>
+
+        <button type="button" id="new-note-btn" class="btn btn-primary">+ New Note</button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside id="app-sidebar" class="app-sidebar" aria-label="Notes navigation">
+        <nav class="sidebar-nav">
+          <ul class="nav-list" role="list">
+            <li>
+              <button type="button" class="nav-item is-active" data-view="all">All Notes</button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="pinned">Pinned</button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="archived">Archived</button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="trash">Trash</button>
+            </li>
+          </ul>
+        </nav>
+
+        <section class="sidebar-tags" aria-labelledby="tags-heading">
+          <h2 id="tags-heading" class="sidebar-heading">Tags</h2>
+          <div id="tag-filter-list" class="tag-filter-list" role="list"></div>
+        </section>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <section id="pinned-section" class="notes-section" aria-labelledby="pinned-heading" hidden>
+          <h2 id="pinned-heading" class="section-heading">Pinned</h2>
+          <div id="pinned-grid" class="notes-grid"></div>
+        </section>
+
+        <section id="others-section" class="notes-section" aria-labelledby="others-heading">
+          <h2 id="others-heading" class="section-heading">Others</h2>
+          <div id="others-grid" class="notes-grid"></div>
+        </section>
+
+        <p id="empty-state" class="empty-state" aria-live="polite" hidden>No notes found.</p>
+      </main>
+    </div>
+  </div>
+
+  <div id="editor-backdrop" class="editor-backdrop" hidden>
+    <div id="editor-modal" class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-heading" data-colour="default">
+      <h2 id="editor-heading" class="sr-only">Edit Note</h2>
+
+      <div class="editor-header">
+        <label for="editor-title" class="sr-only">Note title</label>
+        <input type="text" id="editor-title" class="editor-title" placeholder="Title" autocomplete="off">
+        <button type="button" id="editor-close-btn" class="icon-btn" aria-label="Close editor">&times;</button>
+      </div>
+
+      <div class="editor-body-wrap">
+        <label for="editor-body" class="sr-only">Note content</label>
+        <textarea id="editor-body" class="editor-body" rows="4" placeholder="Take a note..."></textarea>
+      </div>
+
+      <div class="editor-tags-wrap">
+        <div id="editor-tag-chips" class="editor-tag-chips"></div>
+        <label for="editor-tag-input" class="sr-only">Add tag</label>
+        <input type="text" id="editor-tag-input" class="editor-tag-input" placeholder="Add tag and press Enter..." autocomplete="off">
+      </div>
+
+      <div class="editor-colours" role="group" aria-label="Note colour">
+        <button type="button" class="colour-swatch is-selected" data-colour="default" aria-label="Default colour" aria-pressed="true"></button>
+        <button type="button" class="colour-swatch" data-colour="red" aria-label="Red colour" aria-pressed="false"></button>
+        <button type="button" class="colour-swatch" data-colour="amber" aria-label="Amber colour" aria-pressed="false"></button>
+        <button type="button" class="colour-swatch" data-colour="yellow" aria-label="Yellow colour" aria-pressed="false"></button>
+        <button type="button" class="colour-swatch" data-colour="green" aria-label="Green colour" aria-pressed="false"></button>
+        <button type="button" class="colour-swatch" data-colour="teal" aria-label="Teal colour" aria-pressed="false"></button>
+        <button type="button" class="colour-swatch" data-colour="blue" aria-label="Blue colour" aria-pressed="false"></button>
+        <button type="button" class="colour-swatch" data-colour="purple" aria-label="Purple colour" aria-pressed="false"></button>
+      </div>
+
+      <footer class="editor-footer">
+        <div class="editor-actions">
+          <button type="button" id="editor-pin-btn" class="btn btn-ghost" aria-pressed="false">Pin</button>
+          <button type="button" id="editor-archive-btn" class="btn btn-ghost" aria-pressed="false">Archive</button>
+          <button type="button" id="editor-delete-btn" class="btn btn-danger-ghost">Delete</button>
+        </div>
+        <span id="editor-saved-status" class="editor-saved-status" aria-live="polite">Saved</span>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

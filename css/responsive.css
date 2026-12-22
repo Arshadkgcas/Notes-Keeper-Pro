@@ -1,0 +1,74 @@
+@media (min-width: 768px) {
+  .app-header {
+    flex-wrap: nowrap;
+    padding: var(--space-3) var(--space-6);
+  }
+
+  .header-controls {
+    width: auto;
+    flex-wrap: nowrap;
+  }
+
+  .search-wrap {
+    width: 18rem;
+  }
+
+  .app-body {
+    flex-direction: row;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .app-sidebar {
+    display: flex;
+    position: static;
+    width: auto;
+    flex: 0 0 var(--sidebar-width);
+    border-bottom: none;
+    border-right: 1px solid var(--border-subtle);
+    box-shadow: none;
+  }
+
+  .editor-backdrop {
+    align-items: center;
+    padding: var(--space-4);
+  }
+
+  .editor-modal {
+    max-width: 38rem;
+    height: auto;
+    max-height: 90vh;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .main-content {
+    padding: var(--space-6);
+  }
+
+  .notes-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .search-wrap {
+    width: 24rem;
+  }
+
+  .notes-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1440px) {
+  .main-content {
+    padding: var(--space-8);
+  }
+
+  .notes-grid {
+    column-count: 4;
+  }
+}
