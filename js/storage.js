@@ -3,6 +3,11 @@ const SEED_URL = './data/seed.json';
 
 let memoryNotes = [];
 let hasFetchedSeed = false;
+let lastSaveFailed = false;
+
+export function hasSaveError() {
+  return lastSaveFailed;
+}
 
 function readStorage() {
   try {
@@ -19,38 +24,34 @@ export function saveNotes(notes) {
   memoryNotes = notes;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    lastSaveFailed = false;
+    return true;
   } catch {
-    // Ignore when localStorage is blocked or full
+    lastSaveFailed = true;
+    return false;
   }
 }
 
 export async function loadNotes() {
   const stored = readStorage();
-  if (stored && stored.length > 0) {
+  if (stored !== null) {
     memoryNotes = stored;
     return stored;
   }
 
-  if (stored && stored.length === 0 && hasFetchedSeed) {
-    return [];
-  }
-
   if (!hasFetchedSeed) {
     hasFetchedSeed = true;
-    try {
-      const res = await fetch(SEED_URL);
-      if (res.ok) {
-        const seed = await res.json();
-        const notes = Array.isArray(seed) ? seed : [];
-        saveNotes(notes);
-        return notes;
-      }
-    } catch {
-      // Ignore fetch failure and return fallback
+    const res = await fetch(SEED_URL);
+    if (!res.ok) {
+      throw new Error(`Failed to load seed notes (${res.status})`);
     }
+    const seed = await res.json();
+    const notes = Array.isArray(seed) ? seed : [];
+    saveNotes(notes);
+    return notes;
   }
 
-  return stored ?? memoryNotes;
+  return memoryNotes;
 }
 
 export function createNote() {

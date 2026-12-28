@@ -2,6 +2,7 @@ import {
   createNote,
   deleteForever,
   emptyTrash,
+  hasSaveError,
   loadNotes,
   restoreNote,
   trashNote,
@@ -41,6 +42,7 @@ const els = {
   sortSelect: document.getElementById('sort-select'),
   newNoteBtn: document.getElementById('new-note-btn'),
   mainContent: document.getElementById('main-content'),
+  appStatus: document.getElementById('app-status'),
   pinnedSection: document.getElementById('pinned-section'),
   pinnedGrid: document.getElementById('pinned-grid'),
   othersSection: document.getElementById('others-section'),
@@ -141,8 +143,25 @@ function replaceNoteInState(updated) {
   state.notes = state.notes.map((note) => (note.id === updated.id ? updated : note));
 }
 
+function showStatus(message, isError = false) {
+  els.appStatus.textContent = message;
+  els.appStatus.classList.toggle('is-error', isError);
+  els.appStatus.hidden = !message;
+}
+
+function checkSaveStatus() {
+  if (hasSaveError()) {
+    showStatus('Failed to save notes to local storage.', true);
+    els.editorSavedStatus.textContent = 'Save failed';
+  } else if (els.appStatus.classList.contains('is-error')) {
+    showStatus('');
+  }
+}
+
 function updateSavedIndicator() {
-  els.editorSavedStatus.textContent = formatSavedStatus(state.lastSavedAt);
+  els.editorSavedStatus.textContent = hasSaveError()
+    ? 'Save failed'
+    : formatSavedStatus(state.lastSavedAt);
 }
 
 function syncEditorUI(note) {
@@ -203,6 +222,7 @@ function savePendingTextInputs() {
   const updated = updateNote(note.id, { title, body });
   replaceNoteInState(updated);
   state.lastSavedAt = Date.now();
+  checkSaveStatus();
   updateSavedIndicator();
 }
 
@@ -226,11 +246,13 @@ const debouncedSearch = debounce((value) => {
 }, 200);
 
 function applyPatch(patch) {
+  savePendingTextInputs();
   const note = getEditingNote();
   if (!note) return;
   const updated = updateNote(note.id, patch);
   replaceNoteInState(updated);
   state.lastSavedAt = Date.now();
+  checkSaveStatus();
   updateSavedIndicator();
   return updated;
 }
@@ -306,6 +328,7 @@ function bindEvents() {
   els.newNoteBtn.addEventListener('click', () => {
     const note = createNote();
     state.notes.unshift(note);
+    checkSaveStatus();
     render();
     openEditor(note.id);
   });
@@ -315,6 +338,7 @@ function bindEvents() {
     if (event.target.closest('[data-empty-trash]')) {
       if (window.confirm('Empty Trash? All trashed notes will be permanently deleted.')) {
         state.notes = emptyTrash();
+        checkSaveStatus();
         render();
       }
       return;
@@ -326,6 +350,7 @@ function bindEvents() {
       const target = state.notes.find((n) => n.id === id);
       if (target && !target.archived && target.trashedAt == null) {
         replaceNoteInState(updateNote(id, { pinned: !target.pinned }));
+        checkSaveStatus();
         render();
       }
       return;
@@ -343,6 +368,7 @@ function bindEvents() {
             pinned: nextArchived ? false : target.pinned
           })
         );
+        checkSaveStatus();
         render();
       }
       return;
@@ -351,6 +377,7 @@ function bindEvents() {
     const restoreBtn = event.target.closest('[data-restore-note]');
     if (restoreBtn) {
       replaceNoteInState(restoreNote(restoreBtn.dataset.restoreNote));
+      checkSaveStatus();
       render();
       return;
     }
@@ -358,6 +385,7 @@ function bindEvents() {
     const deleteForeverBtn = event.target.closest('[data-delete-forever-note]');
     if (deleteForeverBtn) {
       if (handleDeleteForever(deleteForeverBtn.dataset.deleteForeverNote)) {
+        checkSaveStatus();
         render();
       }
       return;
@@ -365,15 +393,6 @@ function bindEvents() {
 
     const card = event.target.closest('[data-note-id]');
     if (!card) return;
-    openEditor(card.dataset.noteId);
-  });
-
-  els.mainContent.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    if (event.target.closest('button')) return;
-    const card = event.target.closest('[data-note-id]');
-    if (!card) return;
-    event.preventDefault();
     openEditor(card.dataset.noteId);
   });
 
@@ -483,8 +502,16 @@ function bindEvents() {
 }
 
 async function init() {
-  state.notes = await loadNotes();
   bindEvents();
+  showStatus('Loading notes...');
+  try {
+    state.notes = await loadNotes();
+    showStatus('');
+    checkSaveStatus();
+  } catch {
+    state.notes = [];
+    showStatus('Failed to load notes.', true);
+  }
   render();
 }
 

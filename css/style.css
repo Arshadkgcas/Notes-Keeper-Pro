@@ -407,6 +407,16 @@ textarea {
   word-break: break-word;
 }
 
+.note-card-title-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .note-pin-btn {
   display: inline-flex;
   align-items: center;
@@ -486,6 +496,23 @@ textarea {
   text-align: center;
   font-size: var(--text-sm);
   color: var(--text-secondary);
+}
+
+.app-status {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-hover);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.app-status.is-error {
+  color: var(--danger);
+  background-color: var(--danger-soft);
+  border-color: var(--danger);
 }
 
 /* Editor Modal (full-screen sheet on mobile) */
@@ -606,4 +633,54 @@ textarea {
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-app: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-muted: #334155;
+    --bg-hover: #475569;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --border-subtle: #334155;
+    --border-strong: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: #1e3a8a;
+    --danger: #f87171;
+    --danger-soft: #450a0a;
+    --focus-ring: #60a5fa;
+    --note-default: #1e293b;
+  }
+
+  .note-card:not([data-colour="#ffffff"]),
+  .editor-modal:not([data-colour="#ffffff"]) {
+    color: #0f172a;
+  }
+
+  .note-card:not([data-colour="#ffffff"]) .note-card-body,
+  .note-card:not([data-colour="#ffffff"]) .note-card-time,
+  .note-card:not([data-colour="#ffffff"]) .note-pin-btn,
+  .editor-modal:not([data-colour="#ffffff"]) .editor-saved-status,
+  .editor-modal:not([data-colour="#ffffff"]) .tag-chip-remove {
+    color: #334155;
+  }
+
+  .note-card:not([data-colour="#ffffff"]) .btn-ghost,
+  .editor-modal:not([data-colour="#ffffff"]) .btn-ghost {
+    color: #0f172a;
+    border-color: #94a3b8;
+  }
+
+  .note-card:not([data-colour="#ffffff"]) .tag-chip,
+  .editor-modal:not([data-colour="#ffffff"]) .tag-chip {
+    color: #0f172a;
+  }
+
+  .note-card[data-colour="#ffffff"],
+  .editor-modal[data-colour="#ffffff"] {
+    background-color: var(--note-default) !important;
+    color: var(--text-primary);
+  }
 }

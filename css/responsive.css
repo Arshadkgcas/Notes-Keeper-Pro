@@ -1,3 +1,4 @@
+/* Tablet & small desktop (>= 768px): persistent sidebar, centered modal, 2 masonry columns */
 @media (min-width: 768px) {
   .app-header {
     flex-wrap: nowrap;
@@ -53,6 +54,7 @@
   }
 }
 
+/* Desktop (>= 1024px): wider search input, 3 masonry columns */
 @media (min-width: 1024px) {
   .search-wrap {
     width: 24rem;
@@ -63,6 +65,7 @@
   }
 }
 
+/* Large desktop (>= 1440px): extra content padding, 4 masonry columns */
 @media (min-width: 1440px) {
   .main-content {
     padding: var(--space-8);

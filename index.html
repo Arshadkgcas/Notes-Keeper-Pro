@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Notes Keeper Pro — fast, offline-ready vanilla JavaScript notes app with tags, colours, pinning, and instant search.">
   <title>Notes Keeper Pro</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/responsive.css">
 </head>
@@ -39,7 +41,7 @@
     <div class="app-body">
       <aside id="app-sidebar" class="app-sidebar" aria-label="Notes navigation">
         <nav class="sidebar-nav">
-          <ul class="nav-list" role="list">
+          <ul class="nav-list">
             <li>
               <button type="button" class="nav-item is-active" data-view="all">All Notes</button>
             </li>
@@ -57,11 +59,12 @@
 
         <section class="sidebar-tags" aria-labelledby="tags-heading">
           <h2 id="tags-heading" class="sidebar-heading">Tags</h2>
-          <div id="tag-filter-list" class="tag-filter-list" role="list"></div>
+          <div id="tag-filter-list" class="tag-filter-list"></div>
         </section>
       </aside>
 
       <main id="main-content" class="main-content">
+        <p id="app-status" class="app-status" role="status" aria-live="polite" hidden></p>
         <section id="pinned-section" class="notes-section" aria-labelledby="pinned-heading" hidden>
           <h2 id="pinned-heading" class="section-heading">Pinned</h2>
           <div id="pinned-grid" class="notes-grid"></div>

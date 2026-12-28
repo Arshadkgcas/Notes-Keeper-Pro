@@ -157,14 +157,14 @@ function createNoteCardHtml(note, query) {
   return `
     <article
       class="note-card"
-      tabindex="0"
-      role="button"
       data-note-id="${escapeHtml(note.id)}"
       data-colour="${escapeHtml(resolveColourPreset(note.colour).hex)}"
       style="${getCardStyle(note.colour)}"
     >
       <div class="note-card-header">
-        <h3 class="note-card-title">${highlight(titleSnippet, query)}</h3>
+        <h3 class="note-card-title">
+          <button type="button" class="note-card-title-btn">${highlight(titleSnippet, query)}</button>
+        </h3>
         ${actionsHtml}
       </div>
       ${bodyHtml}
